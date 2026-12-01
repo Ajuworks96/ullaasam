@@ -1,0 +1,11 @@
+{
+  "name": "Ullaasam — Calicut & Kerala Tourism",
+  "short_name": "Ullaasam",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FFFBF5",
+  "theme_color": "#0B4F4A",
+  "description": "Book complete Calicut (Kozhikode) tourism packages from anywhere in Kerala: Bike to Bus fleet, pickup & drop, Malabar food & stay.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false
+}

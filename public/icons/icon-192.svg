@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="44" fill="#0A3D39"/>
+  <circle cx="96" cy="84" r="34" fill="#C28E3A"/>
+  <path d="M28 128 Q62 112 96 128 T164 128 L164 156 Q130 144 96 156 T28 156 Z" fill="#FAF8F4" opacity="0.92"/>
+  <text x="96" y="96" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="36" fill="#0A3D39">U</text>
+</svg>
