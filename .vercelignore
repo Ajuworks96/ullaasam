@@ -1,0 +1,5 @@
+node_modules
+.next
+data
+flutter_app
+.git
