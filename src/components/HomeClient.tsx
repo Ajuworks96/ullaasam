@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Minus, Plus } from 'lucide-react';
+import { ArrowRight, Check, Minus, Plus } from 'lucide-react';
 import {
   calculatePackagePricing,
   formatINR,
@@ -19,7 +19,6 @@ import {
 import type { CatalogResponse, TripTypeId } from '@/lib/types';
 import { useLanguage } from './LanguageProvider';
 import { SiteShell } from './SiteShell';
-import { VehicleCategoryIcon } from './TripIcons';
 
 const DEFAULT_CATALOG: CatalogResponse = {
   tripTypes: TRIP_TYPES,
@@ -109,25 +108,36 @@ export function HomeClient() {
 
   return (
     <SiteShell>
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-10 space-y-12 sm:space-y-16">
-        {/* Editorial Split Hero */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <div className="space-y-3">
-              <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#C28E3A]">
-                {t('heroOverline')}
-              </p>
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#161E1D] leading-[1.15]">
-                {t('heroTitle')}
-              </h1>
-              <p className="text-sm sm:text-base text-[#6B7875] leading-relaxed max-w-xl">
-                {t('heroDesc')}
-              </p>
-            </div>
+      {/* Full-Bleed Scenic Hero */}
+      <section className="relative bg-zinc-900">
+        <div className="relative h-[430px] sm:h-[500px] w-full overflow-hidden">
+          <Image
+            src="/images/calicut-beach.jpg"
+            alt="Kozhikode Beach at sunset"
+            fill
+            priority
+            className="object-cover opacity-85"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/20" />
+          <div className="relative z-10 mx-auto max-w-6xl h-full px-4 sm:px-6 flex flex-col justify-end pb-14 sm:pb-20 text-white">
+            <p className="text-xs font-medium tracking-widest uppercase text-amber-200/90 mb-2">
+              {t('heroOverline')}
+            </p>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight max-w-2xl leading-[1.08]">
+              {t('heroTitle')}
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-zinc-100/90 max-w-xl leading-relaxed">
+              {t('heroDesc')}
+            </p>
+          </div>
+        </div>
 
-            {/* Minimal Trip Launcher Card */}
-            <div className="rounded-3xl bg-white border border-[#E8E2D6] p-5 space-y-4">
-              <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        {/* Overlapping Horizontal Search / Quote Bar */}
+        <div className="relative z-20 mx-auto max-w-6xl px-4 sm:px-6 -mt-8 sm:-mt-10">
+          <div className="rounded-2xl bg-white shadow-[0_12px_40px_rgba(0,0,0,0.08)] border border-zinc-200 p-4 sm:p-5 space-y-4">
+            {/* Subtle Trip Type Switch */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-3">
+              <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
                 {catalog.tripTypes.map((item) => {
                   const selected = item.id === tripType;
                   return (
@@ -135,10 +145,10 @@ export function HomeClient() {
                       key={item.id}
                       type="button"
                       onClick={() => handleSelectTripType(item.id)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
                         selected
-                          ? 'bg-[#0A3D39] text-white border-[#0A3D39]'
-                          : 'bg-[#FAF8F4] text-[#6B7875] border-[#E8E2D6] hover:text-[#161E1D]'
+                          ? 'bg-zinc-900 text-white'
+                          : 'text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100'
                       }`}
                     >
                       {pick(item.name)}
@@ -146,310 +156,336 @@ export function HomeClient() {
                   );
                 })}
               </div>
+              <span className="hidden md:inline text-xs text-zinc-500">
+                {pick(quickEstimate.vehicle.name)} ·{' '}
+                <strong className="text-[#113932]">
+                  {formatINR(quickEstimate.pricing.perPersonCost)}
+                </strong>
+                /{t('perPerson')}
+              </span>
+            </div>
 
-              <div className="space-y-2.5">
+            {/* Horizontal Form Controls */}
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+              <div className="sm:col-span-5">
+                <label className="block text-[11px] font-medium text-zinc-400 mb-1">
+                  {t('comingFrom')}
+                </label>
                 <select
-                  aria-label={t('comingFrom')}
                   value={originId}
                   onChange={(e) => setOriginId(e.target.value)}
-                  className="w-full rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3.5 py-2.5 text-sm font-medium text-[#161E1D] focus:outline-none focus:ring-2 focus:ring-[#0A3D39]"
+                  className="w-full rounded-lg border border-zinc-200 bg-zinc-50/70 px-3 py-2.5 text-sm font-medium text-zinc-900 focus:outline-none focus:ring-2 focus:ring-[#113932]"
                 >
                   {catalog.origins.map((origin) => (
                     <option key={origin.id} value={origin.id}>
-                      {pick(origin.name)} · {origin.distanceToCalicutKm} km
+                      {pick(origin.name)} ({origin.distanceToCalicutKm} km)
                     </option>
                   ))}
                 </select>
+              </div>
 
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div className="rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3.5 py-2 flex items-center justify-between">
-                    <span className="text-xs text-[#6B7875]">{t('howManyPax')}</span>
-                    <div className="flex items-center gap-2.5">
-                      <button
-                        type="button"
-                        aria-label="Decrease guests"
-                        onClick={() => setPax((p) => Math.max(1, p - 1))}
-                        className="text-[#0A3D39] hover:opacity-70"
-                      >
-                        <Minus className="h-4 w-4" />
-                      </button>
-                      <span className="text-sm font-bold tabular-nums w-6 text-center">
-                        {pax}
-                      </span>
-                      <button
-                        type="button"
-                        aria-label="Increase guests"
-                        onClick={() => setPax((p) => Math.min(55, p + 1))}
-                        className="text-[#0A3D39] hover:opacity-70"
-                      >
-                        <Plus className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3.5 py-2 flex items-center justify-between">
-                    <span className="text-xs text-[#6B7875]">{t('howManyDays')}</span>
-                    <div className="flex items-center gap-2.5">
-                      <button
-                        type="button"
-                        aria-label="Decrease days"
-                        onClick={() => setDays((d) => Math.max(1, d - 1))}
-                        className="text-[#0A3D39] hover:opacity-70"
-                      >
-                        <Minus className="h-4 w-4" />
-                      </button>
-                      <span className="text-sm font-bold tabular-nums w-7 text-center">
-                        {days}D
-                      </span>
-                      <button
-                        type="button"
-                        aria-label="Increase days"
-                        onClick={() => setDays((d) => Math.min(7, d + 1))}
-                        className="text-[#0A3D39] hover:opacity-70"
-                      >
-                        <Plus className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </div>
+              <div className="sm:col-span-2">
+                <label className="block text-[11px] font-medium text-zinc-400 mb-1">
+                  {t('howManyPax')}
+                </label>
+                <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50/70 px-3 py-2">
+                  <button
+                    type="button"
+                    aria-label="Decrease guests"
+                    onClick={() => setPax((p) => Math.max(1, p - 1))}
+                    className="text-zinc-500 hover:text-zinc-900"
+                  >
+                    <Minus className="h-3.5 w-3.5" />
+                  </button>
+                  <span className="text-sm font-semibold tabular-nums">{pax}</span>
+                  <button
+                    type="button"
+                    aria-label="Increase guests"
+                    onClick={() => setPax((p) => Math.min(55, p + 1))}
+                    className="text-zinc-500 hover:text-zinc-900"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#E8E2D6] flex flex-wrap items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-xs text-[#6B7875] truncate">
-                    {pick(quickEstimate.vehicle.name)} ·{' '}
-                    {days > 1
-                      ? `${days - 1}N ${locale === 'ml' ? 'സ്റ്റേ' : 'Stay'}`
-                      : locale === 'ml'
-                        ? 'ഡേ ട്രിപ്പ്'
-                        : 'Day Trip'}
+              <div className="sm:col-span-2">
+                <label className="block text-[11px] font-medium text-zinc-400 mb-1">
+                  {t('howManyDays')}
+                </label>
+                <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50/70 px-3 py-2">
+                  <button
+                    type="button"
+                    aria-label="Decrease days"
+                    onClick={() => setDays((d) => Math.max(1, d - 1))}
+                    className="text-zinc-500 hover:text-zinc-900"
+                  >
+                    <Minus className="h-3.5 w-3.5" />
+                  </button>
+                  <span className="text-sm font-semibold tabular-nums">{days}D</span>
+                  <button
+                    type="button"
+                    aria-label="Increase days"
+                    onClick={() => setDays((d) => Math.min(7, d + 1))}
+                    className="text-zinc-500 hover:text-zinc-900"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="sm:col-span-3 sm:pt-4">
+                <Link
+                  href={plannerHref}
+                  className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#113932] hover:bg-[#0B2823] text-white py-2.5 px-4 text-sm font-semibold transition"
+                >
+                  <span>{t('launchPlanner')}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Signature Packages — Borderless Photo Cards (Airbnb / Boutique Travel style) */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-16 space-y-6">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900">
+              {t('readyPackages')}
+            </h2>
+            <p className="text-sm text-zinc-500 mt-1">
+              {locale === 'ml'
+                ? 'പിക്കപ്പ്, വാഹനം, ഭക്ഷണം, താമസം എന്നിവയെല്ലാം ഒന്നിച്ച്'
+                : 'Doorstep pickup, vehicle, Malabar meals, and stay bundled cleanly.'}
+            </p>
+          </div>
+          <Link
+            href="/planner"
+            className="text-xs font-semibold text-[#113932] hover:underline"
+          >
+            {locale === 'ml' ? 'സ്വന്തമായി പ്ലാൻ ചെയ്യുക →' : 'Create custom itinerary →'}
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {catalog.signaturePackages.map((pkg) => {
+            const origin =
+              catalog.origins.find((o) => o.id === pkg.originId) ||
+              catalog.origins[0];
+            const vehicle =
+              catalog.vehicles.find((v) => v.id === pkg.vehicleId) ||
+              catalog.vehicles[0];
+            const foodPlan =
+              catalog.foodPlans.find((f) => f.id === pkg.foodPlanId) ||
+              catalog.foodPlans[0];
+            const stay =
+              catalog.stays.find((s) => s.id === pkg.stayId) ||
+              catalog.stays[0];
+            const spots = catalog.spots.filter((sp) =>
+              pkg.spotIds.includes(sp.id),
+            );
+
+            const price = calculatePackagePricing({
+              tripType: pkg.tripType,
+              travelersCount: pkg.travelersCount,
+              origin,
+              days: pkg.days,
+              nights: pkg.nights,
+              vehicle,
+              vehicleUnits: pkg.vehicleUnits,
+              foodPlan,
+              stay,
+              selectedSpots: spots,
+              addons: {
+                tourGuide: false,
+                photography: false,
+                campfire: false,
+                campusLetter: pkg.tripType === 'campus',
+                gstInvoice: pkg.tripType === 'corporate',
+              },
+            });
+
+            return (
+              <Link
+                key={pkg.id}
+                href={`/planner?pkg=${pkg.id}`}
+                className="group block space-y-3"
+              >
+                <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-zinc-100">
+                  <Image
+                    src={pkg.image}
+                    alt={pick(pkg.title)}
+                    fill
+                    className="object-cover group-hover:scale-[1.03] transition duration-300"
+                  />
+                  <span className="absolute top-3 left-3 rounded-md bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-zinc-900 shadow-sm">
+                    {pick(pkg.badge)}
+                  </span>
+                </div>
+                <div className="space-y-1">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="text-base font-semibold text-zinc-900 group-hover:text-[#113932] transition truncate">
+                      {pick(pkg.title)}
+                    </h3>
+                    <span className="text-xs text-zinc-500 shrink-0">
+                      {pkg.days}D/{pkg.nights}N
+                    </span>
+                  </div>
+                  <p className="text-xs text-zinc-500 line-clamp-1">
+                    {pick(pkg.subtitle)}
                   </p>
-                  <p className="text-lg font-bold text-[#0A3D39] tabular-nums">
-                    {formatINR(quickEstimate.pricing.perPersonCost)}{' '}
-                    <span className="text-xs font-normal text-[#6B7875]">
+                  <p className="text-sm font-semibold text-zinc-900 pt-0.5 tabular-nums">
+                    {formatINR(price.perPersonCost)}{' '}
+                    <span className="font-normal text-zinc-500">
                       / {t('perPerson')}
                     </span>
                   </p>
                 </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
 
-                <Link
-                  href={plannerHref}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#0A3D39] hover:bg-[#072B28] text-white px-5 py-2.5 text-xs font-semibold transition"
-                >
-                  <span>{t('launchPlanner')}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Editorial Photo Collage */}
-          <div className="lg:col-span-6 grid grid-cols-12 gap-3">
-            <div className="col-span-12 relative h-60 sm:h-72 rounded-3xl overflow-hidden border border-[#E8E2D6]">
-              <Image
-                src="/images/calicut-beach.jpg"
-                alt="Kozhikode Beach Sunset"
-                fill
-                priority
-                className="object-cover"
-              />
-            </div>
-            <div className="col-span-6 relative h-36 sm:h-40 rounded-3xl overflow-hidden border border-[#E8E2D6]">
-              <Image
-                src="/images/beypore-uru.jpg"
-                alt="Beypore Uru Heritage"
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className="col-span-6 relative h-36 sm:h-40 rounded-3xl overflow-hidden border border-[#E8E2D6]">
-              <Image
-                src="/images/malabar-food.jpg"
-                alt="Kozhikode Malabar Cuisine"
-                fill
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Curated Journeys */}
-        <section className="space-y-5">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-xl font-bold tracking-tight text-[#161E1D]">
-              {t('readyPackages')}
-            </h2>
-            <span className="text-xs text-[#6B7875]">
-              {locale === 'ml' ? 'ഭക്ഷണം + താമസം' : 'All-inclusive packages'}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {catalog.signaturePackages.map((pkg) => {
-              const origin =
-                catalog.origins.find((o) => o.id === pkg.originId) ||
-                catalog.origins[0];
-              const vehicle =
-                catalog.vehicles.find((v) => v.id === pkg.vehicleId) ||
-                catalog.vehicles[0];
-              const foodPlan =
-                catalog.foodPlans.find((f) => f.id === pkg.foodPlanId) ||
-                catalog.foodPlans[0];
-              const stay =
-                catalog.stays.find((s) => s.id === pkg.stayId) ||
-                catalog.stays[0];
-              const spots = catalog.spots.filter((sp) =>
-                pkg.spotIds.includes(sp.id),
-              );
-
-              const price = calculatePackagePricing({
-                tripType: pkg.tripType,
-                travelersCount: pkg.travelersCount,
-                origin,
-                days: pkg.days,
-                nights: pkg.nights,
-                vehicle,
-                vehicleUnits: pkg.vehicleUnits,
-                foodPlan,
-                stay,
-                selectedSpots: spots,
-                addons: {
-                  tourGuide: false,
-                  photography: false,
-                  campfire: false,
-                  campusLetter: pkg.tripType === 'campus',
-                  gstInvoice: pkg.tripType === 'corporate',
-                },
-              });
-
-              return (
-                <Link
-                  key={pkg.id}
-                  href={`/planner?pkg=${pkg.id}`}
-                  className="group rounded-3xl bg-white border border-[#E8E2D6] hover:border-[#0A3D39] overflow-hidden transition flex items-stretch"
-                >
-                  <div className="relative w-32 sm:w-40 shrink-0">
-                    <Image
-                      src={pkg.image}
-                      alt={pick(pkg.title)}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="p-4 sm:p-5 flex-1 min-w-0 flex flex-col justify-between gap-2">
-                    <div>
-                      <span className="text-[11px] font-semibold text-[#C28E3A]">
-                        {pick(pkg.badge)} · {pkg.days}D/{pkg.nights}N
-                      </span>
-                      <h3 className="text-base font-bold text-[#161E1D] mt-0.5 truncate group-hover:text-[#0A3D39] transition">
-                        {pick(pkg.title)}
-                      </h3>
-                      <p className="text-xs text-[#6B7875] mt-1 line-clamp-1">
-                        {pick(pkg.subtitle)}
-                      </p>
-                    </div>
-                    <div className="flex items-center justify-between pt-1">
-                      <span className="text-sm font-bold text-[#0A3D39] tabular-nums">
-                        {formatINR(price.perPersonCost)}{' '}
-                        <span className="text-xs font-normal text-[#6B7875]">
-                          / {t('perPerson')}
-                        </span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 text-[#6B7875] group-hover:text-[#0A3D39] transition" />
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Fleet — Bike to Bus */}
-        <section className="space-y-5">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-xl font-bold tracking-tight text-[#161E1D]">
+      {/* Warm Stone Band — Bike to 49-Seater Bus */}
+      <section className="bg-[#F7F5F0] border-y border-zinc-200/70 py-14 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-8">
+          <div className="max-w-xl">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900">
               {t('fleetPreviewTitle')}
             </h2>
-            <span className="text-xs text-[#6B7875]">
-              {locale === 'ml' ? 'കേരള പിക്കപ്പ്' : 'Doorstep pickup'}
-            </span>
+            <p className="text-sm text-zinc-600 mt-1.5">
+              {locale === 'ml'
+                ? '1 പേർക്ക് ബൈക്കും ഫാമിലിക്ക് ഇന്നോവയും കോളേജിന് ലക്ഷ്വറി ബസും — ആളുകളുടെ എണ്ണത്തിനനുസരിച്ച്.'
+                : 'Solo two-wheelers, family sedans & Innovas, 17-seat Tempos, and 49-seat AC coaches for schools & offices.'}
+            </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="divide-y divide-zinc-200/80 bg-white rounded-2xl border border-zinc-200/80 overflow-hidden">
             {catalog.vehicles
               .filter((v) => v.available)
               .map((veh) => (
                 <Link
                   key={veh.id}
                   href={`/planner?vehicle=${veh.id}&pax=${veh.minPax}`}
-                  className="rounded-2xl bg-white border border-[#E8E2D6] hover:border-[#0A3D39] p-4 transition flex flex-col justify-between gap-4"
+                  className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 px-5 py-4 hover:bg-zinc-50 transition"
                 >
-                  <div className="flex items-center justify-between">
-                    <VehicleCategoryIcon
-                      category={veh.category}
-                      className="h-5 w-5 text-[#0A3D39]"
-                    />
-                    <span className="text-[11px] text-[#6B7875]">
-                      {veh.minPax}–{veh.maxPax} {locale === 'ml' ? 'പേർ' : 'pax'}
-                    </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-sm font-semibold text-zinc-900">
+                        {pick(veh.name)}
+                      </span>
+                      <span className="text-xs text-zinc-400">
+                        {veh.minPax}–{veh.maxPax} {locale === 'ml' ? 'പേർ' : 'pax'}
+                      </span>
+                    </div>
+                    <p className="text-xs text-zinc-500 mt-0.5">
+                      {veh.modelExample} · {veh.ac ? 'AC' : 'Open Rider'}
+                    </p>
                   </div>
-                  <div>
-                    <p className="text-sm font-bold text-[#161E1D] leading-snug">
-                      {pick(veh.name)}
-                    </p>
-                    <p className="text-xs font-semibold text-[#0A3D39] mt-1 tabular-nums">
-                      {formatINR(veh.basePerDay)}/{locale === 'ml' ? 'ദിവസം' : 'day'}
-                    </p>
+                  <div className="flex items-center gap-4 shrink-0">
+                    <div className="text-right">
+                      <span className="text-sm font-semibold text-zinc-900 tabular-nums">
+                        {formatINR(veh.basePerDay)}
+                      </span>
+                      <span className="text-xs text-zinc-500">
+                        /{locale === 'ml' ? 'ദിവസം' : 'day'}
+                      </span>
+                    </div>
+                    <ArrowRight className="h-4 w-4 text-zinc-400" />
                   </div>
                 </Link>
               ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Calicut Highlights */}
-        <section className="space-y-5">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-xl font-bold tracking-tight text-[#161E1D]">
-              {t('topSpotsTitle')}
-            </h2>
-            <Link
-              href="/planner"
-              className="text-xs font-semibold text-[#0A3D39] hover:underline"
-            >
-              {t('launchPlanner')} →
-            </Link>
+      {/* Split Editorial Story — Malabar Food & Stays */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-6 relative aspect-[4/3] rounded-2xl overflow-hidden bg-zinc-100">
+            <Image
+              src="/images/malabar-food.jpg"
+              alt="Kozhikode Dum Biryani, Parotta, Sulaimani and Halwa"
+              fill
+              className="object-cover"
+            />
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {catalog.spots
-              .filter((s) => s.active)
-              .slice(0, 4)
-              .map((spot) => (
-                <div
-                  key={spot.id}
-                  className="rounded-3xl bg-white border border-[#E8E2D6] overflow-hidden"
-                >
-                  <div className="relative h-36 w-full">
-                    <Image
-                      src={spot.image}
-                      alt={pick(spot.name)}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="p-4 space-y-1">
-                    <p className="text-sm font-bold text-[#161E1D] truncate">
-                      {pick(spot.name)}
-                    </p>
-                    <p className="text-xs text-[#6B7875] truncate">
-                      {pick(spot.area)} · {spot.durationHours}h
-                    </p>
-                  </div>
+          <div className="lg:col-span-6 space-y-5">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900">
+              {t('foodHighlightTitle')}
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
+              {t('foodHighlightDesc')}
+            </p>
+            <div className="space-y-2.5 pt-1 text-sm text-zinc-700">
+              {[
+                {
+                  en: 'Coastal hostels & heritage Tharavadu homestays',
+                  ml: 'ബീച്ച് ഹോസ്റ്റലുകളും മലബാർ തറവാട് ഹോംസ്റ്റേകളും',
+                },
+                {
+                  en: '3-star city hotels & Beypore backwater resorts',
+                  ml: '3-സ്റ്റാർ സിറ്റി ഹോട്ടലുകളും ബേപ്പൂർ റിസോർട്ടുകളും',
+                },
+                {
+                  en: 'Separate boys & girls forest camps for college IVs',
+                  ml: 'കോളേജ് IV-കൾക്കായി പ്രത്യേക ഗ്രൂപ്പ് ക്യാമ്പുകൾ',
+                },
+              ].map((line) => (
+                <div key={line.en} className="flex items-center gap-2.5">
+                  <Check className="h-4 w-4 text-[#113932] shrink-0" />
+                  <span>{pick(line)}</span>
                 </div>
               ))}
+            </div>
+            <div className="pt-2">
+              <Link
+                href="/planner"
+                className="inline-flex items-center gap-2 rounded-lg border border-zinc-300 hover:border-zinc-900 px-4 py-2.5 text-xs font-semibold text-zinc-900 transition"
+              >
+                <span>{t('launchPlanner')}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      {/* Destinations Strip */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-16 space-y-6">
+        <h2 className="font-display text-2xl font-semibold tracking-tight text-zinc-900">
+          {t('topSpotsTitle')}
+        </h2>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          {catalog.spots
+            .filter((s) => s.active)
+            .slice(0, 4)
+            .map((spot) => (
+              <div key={spot.id} className="space-y-2">
+                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-zinc-100">
+                  <Image
+                    src={spot.image}
+                    alt={pick(spot.name)}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-zinc-900">
+                    {pick(spot.name)}
+                  </p>
+                  <p className="text-xs text-zinc-500">
+                    {pick(spot.area)} · {spot.durationHours}h
+                  </p>
+                </div>
+              </div>
+            ))}
+        </div>
+      </section>
     </SiteShell>
   );
 }

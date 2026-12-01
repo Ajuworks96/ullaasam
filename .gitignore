@@ -46,3 +46,6 @@ next-env.d.ts
 /flutter_app/.flutter-plugins-dependencies
 /flutter_app/.pub-cache/
 /flutter_app/.pub/
+
+.vercel
+.env*

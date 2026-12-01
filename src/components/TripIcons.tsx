@@ -63,16 +63,16 @@ const STATUS_DOT: Record<BookingStatus, string> = {
   pending: 'bg-amber-500',
   confirmed: 'bg-emerald-600',
   driver_assigned: 'bg-sky-600',
-  picked_up: 'bg-[#0A3D39]',
-  exploring: 'bg-[#0A3D39]',
-  completed: 'bg-stone-500',
+  picked_up: 'bg-[#113932]',
+  exploring: 'bg-[#113932]',
+  completed: 'bg-zinc-500',
   cancelled: 'bg-rose-500',
 };
 
 export function BookingStatusBadge({ status }: { status: BookingStatus }) {
   const { pick } = useLanguage();
   return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FAF8F4] border border-[#E8E2D6] text-[#161E1D]">
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-zinc-100 text-zinc-800">
       <span className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT[status]}`} />
       {pick(STATUS_LABELS[status])}
     </span>

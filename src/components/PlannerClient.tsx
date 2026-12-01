@@ -401,40 +401,49 @@ export function PlannerClient() {
 
   return (
     <SiteShell>
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8">
-        {/* Stepper Pills */}
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-4">
-          {steps.map((s) => {
-            const current = s.num === step;
-            const done = s.num < step;
-            return (
-              <button
-                key={s.num}
-                type="button"
-                onClick={() => setStep(s.num)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition ${
-                  current
-                    ? 'bg-[#0A3D39] text-white border-[#0A3D39]'
-                    : done
-                      ? 'bg-[#F0F5F4] text-[#0A3D39] border-[#D2E2DF]'
-                      : 'bg-white text-[#6B7875] border-[#E8E2D6]'
-                }`}
-              >
-                {s.label}
-              </button>
-            );
-          })}
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-4">
+          <div>
+            <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900">
+              {locale === 'ml' ? 'നിങ്ങളുടെ കോഴിക്കോട് യാത്ര' : 'Build your Kozhikode trip'}
+            </h1>
+            <p className="text-xs sm:text-sm text-zinc-500 mt-1">
+              {selectedOrigin.name[locale]} → Kozhikode · {travelersCount}{' '}
+              {locale === 'ml' ? 'പേർ' : 'travelers'} · {days}D/{nights}N
+            </p>
+          </div>
+          <div className="flex gap-2 overflow-x-auto no-scrollbar">
+            {steps.map((s) => {
+              const current = s.num === step;
+              const done = s.num < step;
+              return (
+                <button
+                  key={s.num}
+                  type="button"
+                  onClick={() => setStep(s.num)}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
+                    current
+                      ? 'bg-[#113932] text-white'
+                      : done
+                        ? 'bg-zinc-100 text-zinc-900'
+                        : 'text-zinc-500 hover:text-zinc-900'
+                  }`}
+                >
+                  {s.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pb-20 lg:pb-0">
-          {/* Left Builder Flow */}
-          <div className="lg:col-span-8 space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-20 lg:pb-0">
+          <div className="lg:col-span-8 space-y-6">
             {step === 1 && (
-              <div className="space-y-4">
-                <div className="rounded-3xl bg-white border border-[#E8E2D6] p-5 space-y-4">
-                  <p className="text-xs font-bold text-[#6B7875] uppercase tracking-wider">
+              <div className="space-y-8">
+                <section className="space-y-4">
+                  <h2 className="text-sm font-semibold text-zinc-900">
                     {t('tripProfile')}
-                  </p>
+                  </h2>
                   <div className="flex flex-wrap gap-2">
                     {catalog.tripTypes.map((tp) => {
                       const active = tp.id === tripType;
@@ -443,10 +452,10 @@ export function PlannerClient() {
                           key={tp.id}
                           type="button"
                           onClick={() => handleTripTypeChange(tp.id)}
-                          className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition ${
+                          className={`px-4 py-2 rounded-lg text-xs font-semibold border transition ${
                             active
-                              ? 'bg-[#0A3D39] text-white border-[#0A3D39]'
-                              : 'bg-[#FAF8F4] text-[#6B7875] border-[#E8E2D6]'
+                              ? 'bg-zinc-900 text-white border-zinc-900'
+                              : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400'
                           }`}
                         >
                           {pick(tp.name)}
@@ -455,10 +464,10 @@ export function PlannerClient() {
                     })}
                   </div>
 
-                  <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-sm font-semibold">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <span className="text-sm text-zinc-700">
                       {t('howManyPax')}:{' '}
-                      <strong className="text-[#0A3D39]">{travelersCount}</strong>
+                      <strong className="text-zinc-900">{travelersCount}</strong>
                     </span>
                     <div className="flex flex-wrap gap-1.5 items-center">
                       {[1, 2, 4, 6, 15, 36, 50].map((preset) => (
@@ -466,47 +475,47 @@ export function PlannerClient() {
                           key={preset}
                           type="button"
                           onClick={() => handlePaxChange(preset)}
-                          className={`px-3 py-1 rounded-full text-xs font-semibold border ${
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
                             travelersCount === preset
-                              ? 'bg-[#0A3D39] text-white border-[#0A3D39]'
-                              : 'bg-[#FAF8F4] text-[#6B7875] border-[#E8E2D6]'
+                              ? 'bg-zinc-900 text-white border-zinc-900'
+                              : 'bg-white text-zinc-600 border-zinc-200'
                           }`}
                         >
                           {preset}
                         </button>
                       ))}
-                      <div className="inline-flex items-center gap-1 ml-1">
-                        <button
-                          type="button"
-                          onClick={() => handlePaxChange(travelersCount - 1)}
-                          className="h-7 w-7 rounded-full border border-[#E8E2D6] flex items-center justify-center"
-                        >
-                          <Minus className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handlePaxChange(travelersCount + 1)}
-                          className="h-7 w-7 rounded-full border border-[#E8E2D6] flex items-center justify-center"
-                        >
-                          <Plus className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handlePaxChange(travelersCount - 1)}
+                        className="h-8 w-8 rounded-lg border border-zinc-200 flex items-center justify-center ml-1"
+                      >
+                        <Minus className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handlePaxChange(travelersCount + 1)}
+                        className="h-8 w-8 rounded-lg border border-zinc-200 flex items-center justify-center"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                      </button>
                     </div>
                   </div>
-                </div>
+                </section>
 
-                <div className="rounded-3xl bg-white border border-[#E8E2D6] p-5 space-y-3.5">
-                  <p className="text-xs font-bold text-[#6B7875] uppercase tracking-wider">
+                <hr className="border-zinc-200" />
+
+                <section className="space-y-4">
+                  <h2 className="text-sm font-semibold text-zinc-900">
                     {t('comingFrom')}
-                  </p>
+                  </h2>
                   <select
                     value={originId}
                     onChange={(e) => handleOriginChange(e.target.value)}
-                    className="w-full rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3.5 py-2.5 text-sm font-medium"
+                    className="w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#113932]"
                   >
                     {catalog.origins.map((origin) => (
                       <option key={origin.id} value={origin.id}>
-                        {pick(origin.name)} · {origin.distanceToCalicutKm} km ({origin.driveHours})
+                        {pick(origin.name)} ({origin.distanceToCalicutKm} km · {origin.driveHours})
                       </option>
                     ))}
                   </select>
@@ -519,10 +528,10 @@ export function PlannerClient() {
                       if (sameReturnDrop) setDropPoint(e.target.value);
                     }}
                     placeholder={t('pickupAddressLabel')}
-                    className="w-full rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm"
                   />
 
-                  <label className="inline-flex items-center gap-2 text-xs font-medium text-[#161E1D] cursor-pointer">
+                  <label className="inline-flex items-center gap-2 text-xs text-zinc-600 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={sameReturnDrop}
@@ -530,7 +539,7 @@ export function PlannerClient() {
                         setSameReturnDrop(e.target.checked);
                         if (e.target.checked) setDropPoint(pickupPoint);
                       }}
-                      className="h-4 w-4 accent-[#0A3D39]"
+                      className="h-4 w-4 accent-[#113932]"
                     />
                     <span>{t('sameAsPickup')}</span>
                   </label>
@@ -541,56 +550,52 @@ export function PlannerClient() {
                       value={dropPoint}
                       onChange={(e) => setDropPoint(e.target.value)}
                       placeholder={t('dropAddressLabel')}
-                      className="w-full rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3.5 py-2.5 text-sm"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm"
                     />
                   ) : null}
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
                     <div>
-                      <label className="block text-[11px] text-[#6B7875] mb-1">
+                      <label className="block text-[11px] text-zinc-500 mb-1">
                         {t('startDateLabel')}
                       </label>
                       <input
                         type="date"
                         value={startDate}
                         onChange={(e) => setStartDate(e.target.value)}
-                        className="w-full rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3 py-2 text-xs font-semibold"
+                        className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#6B7875] mb-1">
+                      <label className="block text-[11px] text-zinc-500 mb-1">
                         {t('pickupTimeLabel')}
                       </label>
                       <input
                         type="time"
                         value={pickupTime}
                         onChange={(e) => setPickupTime(e.target.value)}
-                        className="w-full rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3 py-2 text-xs font-semibold"
+                        className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium"
                       />
                     </div>
-                    <div className="rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3 py-2 flex items-center justify-between">
-                      <span className="text-xs text-[#6B7875]">{t('howManyDays')}</span>
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => handleDaysChange(days - 1)}
-                          className="h-6 w-6 rounded-full border border-[#E8E2D6] bg-white flex items-center justify-center text-xs"
-                        >
+                    <div>
+                      <label className="block text-[11px] text-zinc-500 mb-1">
+                        {t('howManyDays')}
+                      </label>
+                      <div className="flex items-center justify-between rounded-lg border border-zinc-200 px-3 py-2">
+                        <button type="button" onClick={() => handleDaysChange(days - 1)}>
                           −
                         </button>
                         <strong className="text-xs">{days}D</strong>
-                        <button
-                          type="button"
-                          onClick={() => handleDaysChange(days + 1)}
-                          className="h-6 w-6 rounded-full border border-[#E8E2D6] bg-white flex items-center justify-center text-xs"
-                        >
+                        <button type="button" onClick={() => handleDaysChange(days + 1)}>
                           +
                         </button>
                       </div>
                     </div>
-                    <div className="rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3 py-2 flex items-center justify-between">
-                      <span className="text-xs text-[#6B7875]">{t('nightsLabel')}</span>
-                      <div className="flex items-center gap-1.5">
+                    <div>
+                      <label className="block text-[11px] text-zinc-500 mb-1">
+                        {t('nightsLabel')}
+                      </label>
+                      <div className="flex items-center justify-between rounded-lg border border-zinc-200 px-3 py-2">
                         <button
                           type="button"
                           onClick={() => {
@@ -598,7 +603,6 @@ export function PlannerClient() {
                             setNights(n);
                             if (n === 0) setStayId('stay-daypass');
                           }}
-                          className="h-6 w-6 rounded-full border border-[#E8E2D6] bg-white flex items-center justify-center text-xs"
                         >
                           −
                         </button>
@@ -612,19 +616,18 @@ export function PlannerClient() {
                               setStayId('stay-homestay');
                             }
                           }}
-                          className="h-6 w-6 rounded-full border border-[#E8E2D6] bg-white flex items-center justify-center text-xs"
                         >
                           +
                         </button>
                       </div>
                     </div>
                   </div>
-                </div>
+                </section>
               </div>
             )}
 
             {step === 2 && (
-              <div className="space-y-3">
+              <div className="divide-y divide-zinc-200 border border-zinc-200 rounded-2xl overflow-hidden bg-white">
                 {catalog.vehicles
                   .filter((v) => v.available)
                   .map((veh) => {
@@ -660,40 +663,40 @@ export function PlannerClient() {
                             );
                           }
                         }}
-                        className={`rounded-3xl border p-5 cursor-pointer transition space-y-3 ${
+                        className={`p-5 cursor-pointer transition space-y-3 ${
                           isSelected
-                            ? 'bg-[#F0F5F4] border-[#0A3D39]'
-                            : 'bg-white border-[#E8E2D6] hover:border-[#0A3D39]/50'
+                            ? 'bg-emerald-50/40 border-l-4 border-l-[#113932]'
+                            : 'hover:bg-zinc-50'
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="flex items-center gap-3.5">
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex items-start gap-3.5">
                             <VehicleCategoryIcon
                               category={veh.category}
-                              className="h-6 w-6 text-[#0A3D39] shrink-0"
+                              className="h-5 w-5 text-[#113932] mt-0.5 shrink-0"
                             />
                             <div>
                               <div className="flex flex-wrap items-center gap-2">
-                                <h3 className="text-sm font-bold text-[#161E1D]">
+                                <h3 className="text-sm font-semibold text-zinc-900">
                                   {pick(veh.name)}
                                 </h3>
                                 {isRec ? (
-                                  <span className="rounded-full bg-[#F6EFE2] px-2.5 py-0.5 text-[11px] font-semibold text-[#C28E3A]">
+                                  <span className="rounded bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-900">
                                     {t('recommendedBadge')}
                                   </span>
                                 ) : null}
                               </div>
-                              <p className="text-xs text-[#6B7875] mt-0.5">
+                              <p className="text-xs text-zinc-500 mt-0.5">
                                 {veh.modelExample} · {veh.minPax}–{veh.maxPax} pax ·{' '}
                                 {veh.ac ? 'AC' : 'Open'}
                               </p>
                             </div>
                           </div>
                           <div className="text-right shrink-0">
-                            <p className="text-sm font-bold text-[#0A3D39] tabular-nums">
+                            <p className="text-sm font-semibold text-zinc-900 tabular-nums">
                               {formatINR(estVehicleCost)}
                             </p>
-                            <p className="text-xs text-[#6B7875]">
+                            <p className="text-xs text-zinc-500">
                               {unitsNeeded > 1 ? `${unitsNeeded} units` : '1 unit'}
                             </p>
                           </div>
@@ -702,9 +705,9 @@ export function PlannerClient() {
                         {isSelected && veh.supportsMultiUnit ? (
                           <div
                             onClick={(e) => e.stopPropagation()}
-                            className="pt-3 border-t border-[#D2E2DF] flex items-center justify-between"
+                            className="pt-3 border-t border-zinc-200 flex items-center justify-between"
                           >
-                            <span className="text-xs font-semibold">
+                            <span className="text-xs font-medium text-zinc-700">
                               {t('unitsLabel')}
                             </span>
                             <div className="flex items-center gap-2.5">
@@ -718,11 +721,11 @@ export function PlannerClient() {
                                     ),
                                   )
                                 }
-                                className="h-7 w-7 rounded-full border border-[#E8E2D6] bg-white flex items-center justify-center"
+                                className="h-7 w-7 rounded-lg border border-zinc-200 bg-white flex items-center justify-center"
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
-                              <span className="text-sm font-bold">
+                              <span className="text-sm font-semibold">
                                 {effectiveUnits}
                               </span>
                               <button
@@ -732,7 +735,7 @@ export function PlannerClient() {
                                     Math.min(travelersCount, effectiveUnits + 1),
                                   )
                                 }
-                                className="h-7 w-7 rounded-full border border-[#E8E2D6] bg-white flex items-center justify-center"
+                                className="h-7 w-7 rounded-lg border border-zinc-200 bg-white flex items-center justify-center"
                               >
                                 <Plus className="h-3.5 w-3.5" />
                               </button>
@@ -746,10 +749,10 @@ export function PlannerClient() {
             )}
 
             {step === 3 && (
-              <div className="space-y-6">
-                <div className="space-y-3">
+              <div className="space-y-8">
+                <section className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-[#6B7875]">
+                    <h2 className="text-sm font-semibold text-zinc-900">
                       {t('foodLine')} ({travelersCount} × {days}D)
                     </h2>
                     <div className="flex gap-1.5">
@@ -765,10 +768,10 @@ export function PlannerClient() {
                           key={k}
                           type="button"
                           onClick={() => setDietPreference(k)}
-                          className={`px-3 py-1 rounded-full text-xs font-medium border ${
+                          className={`px-3 py-1 rounded-lg text-xs font-medium border ${
                             dietPreference === k
-                              ? 'bg-[#0A3D39] text-white border-[#0A3D39]'
-                              : 'bg-white text-[#6B7875] border-[#E8E2D6]'
+                              ? 'bg-zinc-900 text-white border-zinc-900'
+                              : 'bg-white text-zinc-600 border-zinc-200'
                           }`}
                         >
                           {lbl}
@@ -777,7 +780,7 @@ export function PlannerClient() {
                     </div>
                   </div>
 
-                  <div className="space-y-2.5">
+                  <div className="divide-y divide-zinc-200 border border-zinc-200 rounded-2xl overflow-hidden bg-white">
                     {catalog.foodPlans
                       .filter((f) => f.available)
                       .map((plan) => {
@@ -789,34 +792,34 @@ export function PlannerClient() {
                             key={plan.id}
                             type="button"
                             onClick={() => setFoodPlanId(plan.id)}
-                            className={`w-full text-left rounded-2xl border p-4 transition flex items-center justify-between gap-3 ${
+                            className={`w-full text-left p-4 transition flex items-center justify-between gap-3 ${
                               active
-                                ? 'bg-[#F0F5F4] border-[#0A3D39]'
-                                : 'bg-white border-[#E8E2D6]'
+                                ? 'bg-emerald-50/40 border-l-4 border-l-[#113932]'
+                                : 'hover:bg-zinc-50'
                             }`}
                           >
                             <div>
-                              <p className="text-sm font-bold text-[#161E1D]">
+                              <p className="text-sm font-semibold text-zinc-900">
                                 {pick(plan.name)}
                               </p>
-                              <p className="text-xs text-[#6B7875] mt-0.5">
+                              <p className="text-xs text-zinc-500 mt-0.5">
                                 {pick(plan.subtitle)}
                               </p>
                             </div>
-                            <span className="text-sm font-bold text-[#0A3D39] tabular-nums shrink-0">
+                            <span className="text-sm font-semibold text-zinc-900 tabular-nums shrink-0">
                               {formatINR(total)}
                             </span>
                           </button>
                         );
                       })}
                   </div>
-                </div>
+                </section>
 
-                <div className="space-y-3">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#6B7875]">
+                <section className="space-y-3">
+                  <h2 className="text-sm font-semibold text-zinc-900">
                     {t('stayLine')} · {nights}N
                   </h2>
-                  <div className="space-y-2.5">
+                  <div className="divide-y divide-zinc-200 border border-zinc-200 rounded-2xl overflow-hidden bg-white">
                     {catalog.stays
                       .filter(
                         (s) =>
@@ -836,38 +839,38 @@ export function PlannerClient() {
                             key={stay.id}
                             type="button"
                             onClick={() => setStayId(stay.id)}
-                            className={`w-full text-left rounded-2xl border p-4 transition flex items-center justify-between gap-3 ${
+                            className={`w-full text-left p-4 transition flex items-center justify-between gap-3 ${
                               active
-                                ? 'bg-[#F0F5F4] border-[#0A3D39]'
-                                : 'bg-white border-[#E8E2D6]'
+                                ? 'bg-emerald-50/40 border-l-4 border-l-[#113932]'
+                                : 'hover:bg-zinc-50'
                             }`}
                           >
                             <div>
-                              <p className="text-sm font-bold text-[#161E1D]">
+                              <p className="text-sm font-semibold text-zinc-900">
                                 {pick(stay.name)}
                               </p>
-                              <p className="text-xs text-[#6B7875] mt-0.5">
+                              <p className="text-xs text-zinc-500 mt-0.5">
                                 {pick(stay.area)} · ★ {stay.rating}
                                 {roomsNeeded > 0 ? ` · ${roomsNeeded} rooms` : ''}
                               </p>
                             </div>
-                            <span className="text-sm font-bold text-[#0A3D39] tabular-nums shrink-0">
+                            <span className="text-sm font-semibold text-zinc-900 tabular-nums shrink-0">
                               {formatINR(stayTotal)}
                             </span>
                           </button>
                         );
                       })}
                   </div>
-                </div>
+                </section>
               </div>
             )}
 
             {step === 4 && (
-              <div className="space-y-4">
-                <div className="rounded-3xl bg-white border border-[#E8E2D6] p-5 space-y-3">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#6B7875]">
+              <div className="space-y-8">
+                <section className="space-y-3">
+                  <h2 className="text-sm font-semibold text-zinc-900">
                     {t('topSpotsTitle')}
-                  </p>
+                  </h2>
                   <div className="flex flex-wrap gap-2">
                     {catalog.spots
                       .filter((s) => s.active)
@@ -878,10 +881,10 @@ export function PlannerClient() {
                             key={spot.id}
                             type="button"
                             onClick={() => toggleSpot(spot.id)}
-                            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
+                            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border transition ${
                               checked
-                                ? 'bg-[#0A3D39] text-white border-[#0A3D39]'
-                                : 'bg-[#FAF8F4] text-[#6B7875] border-[#E8E2D6]'
+                                ? 'bg-zinc-900 text-white border-zinc-900'
+                                : 'bg-white text-zinc-600 border-zinc-200'
                             }`}
                           >
                             {checked ? <Check className="h-3 w-3" /> : null}
@@ -891,7 +894,7 @@ export function PlannerClient() {
                       })}
                   </div>
 
-                  <div className="flex flex-wrap gap-3 pt-2 text-xs text-[#161E1D]">
+                  <div className="flex flex-wrap gap-4 pt-2 text-xs text-zinc-700">
                     <label className="inline-flex items-center gap-1.5 cursor-pointer">
                       <input
                         type="checkbox"
@@ -899,9 +902,9 @@ export function PlannerClient() {
                         onChange={(e) =>
                           setAddons((p) => ({ ...p, tourGuide: e.target.checked }))
                         }
-                        className="accent-[#0A3D39]"
+                        className="accent-[#113932]"
                       />
-                      <span>Guide (₹1,200/d)</span>
+                      <span>Local Guide (₹1,200/d)</span>
                     </label>
                     <label className="inline-flex items-center gap-1.5 cursor-pointer">
                       <input
@@ -910,9 +913,9 @@ export function PlannerClient() {
                         onChange={(e) =>
                           setAddons((p) => ({ ...p, photography: e.target.checked }))
                         }
-                        className="accent-[#0A3D39]"
+                        className="accent-[#113932]"
                       />
-                      <span>Photo Pack (₹1,800/d)</span>
+                      <span>Photography (₹1,800/d)</span>
                     </label>
                     {nights > 0 ? (
                       <label className="inline-flex items-center gap-1.5 cursor-pointer">
@@ -922,24 +925,26 @@ export function PlannerClient() {
                           onChange={(e) =>
                             setAddons((p) => ({ ...p, campfire: e.target.checked }))
                           }
-                          className="accent-[#0A3D39]"
+                          className="accent-[#113932]"
                         />
                         <span>Campfire (₹1,500)</span>
                       </label>
                     ) : null}
                   </div>
-                </div>
+                </section>
 
-                <div className="rounded-3xl bg-white border border-[#E8E2D6] p-5 space-y-3">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#6B7875]">
+                <hr className="border-zinc-200" />
+
+                <section className="space-y-3">
+                  <h2 className="text-sm font-semibold text-zinc-900">
                     {t('contactDetails')}
-                  </p>
+                  </h2>
                   <input
                     type="text"
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
                     placeholder={`${t('fullName')} *`}
-                    className="w-full rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-lg border border-zinc-200 px-3.5 py-2.5 text-sm"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
@@ -947,14 +952,14 @@ export function PlannerClient() {
                       value={contactPhone}
                       onChange={(e) => setContactPhone(e.target.value)}
                       placeholder={`${t('phoneNumber')} *`}
-                      className="rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3.5 py-2.5 text-sm"
+                      className="rounded-lg border border-zinc-200 px-3.5 py-2.5 text-sm"
                     />
                     <input
                       type="text"
                       value={organizationName}
                       onChange={(e) => setOrganizationName(e.target.value)}
                       placeholder={t('orgName')}
-                      className="rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3.5 py-2.5 text-sm"
+                      className="rounded-lg border border-zinc-200 px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <input
@@ -962,12 +967,12 @@ export function PlannerClient() {
                     value={specialNotes}
                     onChange={(e) => setSpecialNotes(e.target.value)}
                     placeholder={t('specialNotes')}
-                    className="w-full rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-lg border border-zinc-200 px-3.5 py-2.5 text-sm"
                   />
-                </div>
+                </section>
 
                 {errorMsg ? (
-                  <div className="rounded-2xl bg-rose-50 border border-rose-200 p-3.5 text-xs font-semibold text-rose-800 flex items-center gap-2">
+                  <div className="rounded-lg bg-rose-50 border border-rose-200 p-3 text-xs font-medium text-rose-800 flex items-center gap-2">
                     <AlertCircle className="h-4 w-4 shrink-0" />
                     <span>{errorMsg}</span>
                   </div>
@@ -976,15 +981,15 @@ export function PlannerClient() {
             )}
           </div>
 
-          {/* Right Desktop Sticky Receipt Summary */}
-          <aside className="lg:col-span-4 rounded-3xl bg-white border border-[#E8E2D6] p-5 space-y-4 lg:sticky lg:top-24">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#0A3D39]">
+          {/* Right Sticky Estimate Box */}
+          <aside className="lg:col-span-4 rounded-2xl bg-[#F7F5F0] border border-zinc-200/80 p-5 space-y-4 lg:sticky lg:top-24">
+            <h2 className="text-sm font-semibold text-zinc-900">
               {t('priceSummary')}
             </h2>
 
-            <div className="space-y-2 text-xs border-y border-[#E8E2D6] py-3.5">
+            <div className="space-y-2 text-xs border-y border-zinc-200 py-3.5">
               <div className="flex justify-between">
-                <span className="text-[#6B7875]">
+                <span className="text-zinc-600">
                   {t('pickupDropLine')} ({pricing.roundTripKm} km)
                 </span>
                 <span className="font-semibold tabular-nums">
@@ -992,7 +997,7 @@ export function PlannerClient() {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B7875]">
+                <span className="text-zinc-600">
                   {t('localTravelLine')} ({days}D)
                 </span>
                 <span className="font-semibold tabular-nums">
@@ -1000,7 +1005,7 @@ export function PlannerClient() {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B7875]">
+                <span className="text-zinc-600">
                   {t('foodLine')} ({travelersCount} × {days}D)
                 </span>
                 <span className="font-semibold tabular-nums">
@@ -1008,7 +1013,7 @@ export function PlannerClient() {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B7875]">
+                <span className="text-zinc-600">
                   {t('stayLine')} ({pricing.roomsCount} rooms × {nights}N)
                 </span>
                 <span className="font-semibold tabular-nums">
@@ -1016,7 +1021,7 @@ export function PlannerClient() {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B7875]">{t('spotsLine')}</span>
+                <span className="text-zinc-600">{t('spotsLine')}</span>
                 <span className="font-semibold tabular-nums">
                   {formatINR(pricing.spotsCost + pricing.addonsCost)}
                 </span>
@@ -1030,14 +1035,14 @@ export function PlannerClient() {
             </div>
 
             <div className="flex items-baseline justify-between">
-              <span className="text-xs font-semibold text-[#6B7875]">
+              <span className="text-xs font-medium text-zinc-600">
                 {t('totalPackage')}
               </span>
               <div className="text-right">
-                <p className="text-2xl font-bold text-[#0A3D39] tabular-nums">
+                <p className="text-2xl font-bold text-zinc-900 tabular-nums">
                   {formatINR(pricing.totalCost)}
                 </p>
-                <p className="text-xs text-[#6B7875] tabular-nums">
+                <p className="text-xs text-zinc-500 tabular-nums">
                   {formatINR(pricing.perPersonCost)} / {t('perPerson')}
                 </p>
               </div>
@@ -1048,7 +1053,7 @@ export function PlannerClient() {
                 <button
                   type="button"
                   onClick={() => setStep((s) => Math.max(1, s - 1))}
-                  className="rounded-xl border border-[#E8E2D6] px-4 py-2.5 text-xs font-semibold"
+                  className="rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-xs font-semibold"
                 >
                   {t('prevStep')}
                 </button>
@@ -1057,7 +1062,7 @@ export function PlannerClient() {
                 <button
                   type="button"
                   onClick={() => setStep((s) => Math.min(4, s + 1))}
-                  className="flex-1 rounded-xl bg-[#0A3D39] hover:bg-[#072B28] text-white py-2.5 text-xs font-semibold"
+                  className="flex-1 rounded-lg bg-[#113932] hover:bg-[#0B2823] text-white py-2.5 text-xs font-semibold"
                 >
                   {t('nextStep')} →
                 </button>
@@ -1066,9 +1071,9 @@ export function PlannerClient() {
                   type="button"
                   disabled={submitting}
                   onClick={handleSubmitBooking}
-                  className="flex-1 rounded-xl bg-[#0A3D39] hover:bg-[#072B28] text-white py-2.5 text-xs font-semibold disabled:opacity-60"
+                  className="flex-1 rounded-lg bg-[#113932] hover:bg-[#0B2823] text-white py-2.5 text-xs font-semibold disabled:opacity-60"
                 >
-                  {submitting ? 'Saving...' : `${t('confirmBookingBtn')} ✓`}
+                  {submitting ? 'Booking...' : t('confirmBookingBtn')}
                 </button>
               )}
             </div>
@@ -1076,13 +1081,13 @@ export function PlannerClient() {
         </div>
       </div>
 
-      {/* Mobile Bottom Floating Action Bar */}
-      <div className="lg:hidden fixed bottom-16 inset-x-0 z-30 bg-white border-t border-[#E8E2D6] px-4 py-3 flex items-center justify-between gap-3">
+      {/* Mobile Sticky Bottom Bar */}
+      <div className="lg:hidden fixed bottom-15 inset-x-0 z-30 bg-white border-t border-zinc-200 px-4 py-3 flex items-center justify-between gap-3">
         <div>
-          <p className="text-[11px] text-[#6B7875]">
+          <p className="text-[11px] text-zinc-500">
             {travelersCount} pax · {days}D/{nights}N
           </p>
-          <p className="text-base font-bold text-[#0A3D39] tabular-nums">
+          <p className="text-base font-bold text-zinc-900 tabular-nums">
             {formatINR(pricing.totalCost)}
           </p>
         </div>
@@ -1091,7 +1096,7 @@ export function PlannerClient() {
             <button
               type="button"
               onClick={() => setStep((s) => Math.max(1, s - 1))}
-              className="rounded-xl border border-[#E8E2D6] px-3 py-2 text-xs font-semibold"
+              className="rounded-lg border border-zinc-200 px-3 py-2 text-xs font-semibold"
             >
               {t('prevStep')}
             </button>
@@ -1100,7 +1105,7 @@ export function PlannerClient() {
             <button
               type="button"
               onClick={() => setStep((s) => Math.min(4, s + 1))}
-              className="rounded-xl bg-[#0A3D39] text-white px-4 py-2 text-xs font-semibold"
+              className="rounded-lg bg-[#113932] text-white px-4 py-2 text-xs font-semibold"
             >
               {t('nextStep')} →
             </button>
@@ -1109,9 +1114,9 @@ export function PlannerClient() {
               type="button"
               disabled={submitting}
               onClick={handleSubmitBooking}
-              className="rounded-xl bg-[#0A3D39] text-white px-4 py-2 text-xs font-semibold disabled:opacity-60"
+              className="rounded-lg bg-[#113932] text-white px-4 py-2 text-xs font-semibold disabled:opacity-60"
             >
-              {submitting ? 'Saving...' : `${t('confirmBookingBtn')} ✓`}
+              {submitting ? 'Booking...' : t('confirmBookingBtn')}
             </button>
           )}
         </div>

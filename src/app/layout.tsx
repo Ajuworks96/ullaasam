@@ -3,9 +3,9 @@ import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Ullaasam (ഉല്ലാസം) — Calicut & Kerala Tourism",
+  title: "Ullaasam — Kozhikode & Malabar Travel Packages",
   description:
-    "Minimal, all-in-one Calicut (Kozhikode) tourism booking platform: Kerala-wide pickup & drop, Bike to Luxury Bus fleet, Malabar dining & curated stays.",
+    "Book complete Kozhikode trips from anywhere in Kerala: doorstep pickup & drop, Bike to 49-seater Bus, authentic Malabar food, and stays.",
   applicationName: "Ullaasam",
   appleWebApp: {
     capable: true,
@@ -22,7 +22,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0A3D39",
+  themeColor: "#113932",
 };
 
 export default function RootLayout({
@@ -32,7 +32,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-full bg-white text-zinc-900">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

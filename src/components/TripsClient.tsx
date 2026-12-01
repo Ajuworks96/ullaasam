@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowRight, CheckCircle2, Plus, Search } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Search } from 'lucide-react';
 import {
   mergeServerAndLocalBookings,
   upsertLocalBooking,
@@ -90,51 +90,50 @@ export function TripsClient() {
 
   return (
     <SiteShell>
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 pb-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#161E1D]">
+            <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900">
               {t('tripsTitle')}
             </h1>
-            <p className="text-xs text-[#6B7875] mt-0.5">
+            <p className="text-xs sm:text-sm text-zinc-500 mt-1">
               {locale === 'ml'
                 ? 'ബോർഡിംഗ് OTP, ഡ്രൈവർ വിവരങ്ങൾ & പാക്കേജ് പാസ്'
-                : 'Boarding OTP, assigned driver & trip pass details'}
+                : 'Boarding OTP, assigned driver & complete trip details'}
             </p>
           </div>
           <Link
             href="/planner"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A3D39] px-4 py-2 text-xs font-semibold text-white"
+            className="rounded-lg bg-[#113932] px-4 py-2 text-xs font-semibold text-white"
           >
-            <Plus className="h-3.5 w-3.5" />
-            <span>{locale === 'ml' ? 'പുതിയ യാത്ര' : 'Plan Trip'}</span>
+            {locale === 'ml' ? 'പുതിയ യാത്ര' : 'Plan Another Trip'}
           </Link>
         </div>
 
         {newlyBookedId ? (
-          <div className="rounded-2xl bg-[#F0F5F4] border border-[#0A3D39] p-4 flex items-center gap-3 text-xs text-[#0A3D39]">
-            <CheckCircle2 className="h-5 w-5 shrink-0" />
+          <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex items-center gap-3 text-xs text-emerald-950">
+            <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" />
             <span>
               <strong>{newlyBookedId}</strong> —{' '}
               {locale === 'ml'
-                ? 'നിങ്ങളുടെ ബുക്കിംഗ് സ്ഥിരീകരിച്ചു! ബോർഡിംഗ് പാസ് താഴെ കാണാം.'
-                : 'Reservation confirmed! Show your Boarding OTP when your vehicle arrives.'}
+                ? 'നിങ്ങളുടെ ബുക്കിംഗ് സ്ഥിരീകരിച്ചു! പിക്കപ്പ് സമയത്ത് ബോർഡിംഗ് OTP കാണിക്കുക.'
+                : 'Booking confirmed. Show your Boarding OTP when your pickup vehicle arrives.'}
             </span>
           </div>
         ) : null}
 
         <div className="relative max-w-md">
-          <Search className="h-4 w-4 text-[#6B7875] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="h-4 w-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('searchBookingsPlaceholder')}
-            className="w-full rounded-xl border border-[#E8E2D6] bg-white pl-9 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0A3D39]"
+            className="w-full rounded-lg border border-zinc-200 bg-white pl-9 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#113932]"
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {filtered.map((booking) => {
             const vehicle = catalog.vehicles.find((v) => v.id === booking.vehicleId);
             const stay = catalog.stays.find((s) => s.id === booking.stayId);
@@ -142,18 +141,18 @@ export function TripsClient() {
             return (
               <article
                 key={booking.id}
-                className={`rounded-3xl bg-white border p-5 space-y-4 ${
+                className={`rounded-2xl bg-white border p-5 space-y-4 ${
                   booking.id === newlyBookedId
-                    ? 'border-[#0A3D39]'
-                    : 'border-[#E8E2D6]'
+                    ? 'border-[#113932]'
+                    : 'border-zinc-200'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-xs font-bold text-[#C28E3A]">
+                    <span className="text-xs font-semibold text-amber-800">
                       {booking.id}
                     </span>
-                    <h2 className="text-base font-bold text-[#161E1D]">
+                    <h2 className="text-base font-bold text-zinc-900 mt-0.5">
                       {booking.contactName}
                       {booking.organizationName
                         ? ` · ${booking.organizationName}`
@@ -163,59 +162,59 @@ export function TripsClient() {
                   <BookingStatusBadge status={booking.status} />
                 </div>
 
-                <div className="flex items-center gap-2 text-xs text-[#6B7875]">
-                  <span className="font-semibold text-[#161E1D] truncate">
+                <div className="flex items-center gap-2 text-xs text-zinc-500">
+                  <span className="font-medium text-zinc-900 truncate">
                     {booking.pickupPoint}
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-                  <span className="font-semibold text-[#161E1D]">Kozhikode</span>
+                  <span className="font-medium text-zinc-900">Kozhikode</span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#E8E2D6] text-xs">
+                <div className="grid grid-cols-2 gap-3 pt-3 border-t border-zinc-100 text-xs">
                   <div>
-                    <span className="block text-[#6B7875]">
+                    <span className="block text-zinc-400">
                       {locale === 'ml' ? 'സമയം' : 'Schedule'}
                     </span>
-                    <strong className="text-[#161E1D]">
+                    <strong className="text-zinc-900">
                       {booking.startDate} · {booking.pickupTime}
                     </strong>
                   </div>
                   <div>
-                    <span className="block text-[#6B7875]">{t('pickupOtp')}</span>
-                    <strong className="text-[#0A3D39] tracking-widest">
+                    <span className="block text-zinc-400">{t('pickupOtp')}</span>
+                    <strong className="text-[#113932] tracking-widest">
                       {booking.pickupOtp}
                     </strong>
                   </div>
                   <div>
-                    <span className="block text-[#6B7875]">
-                      {locale === 'ml' ? 'വാഹനം' : 'Ride'}
+                    <span className="block text-zinc-400">
+                      {locale === 'ml' ? 'വാഹനം' : 'Vehicle'}
                     </span>
-                    <strong className="text-[#161E1D]">
+                    <strong className="text-zinc-900">
                       {vehicle ? pick(vehicle.name) : booking.vehicleId}
                     </strong>
                   </div>
                   <div>
-                    <span className="block text-[#6B7875]">
+                    <span className="block text-zinc-400">
                       {locale === 'ml' ? 'താമസം' : 'Stay'}
                     </span>
-                    <strong className="text-[#161E1D]">
+                    <strong className="text-zinc-900">
                       {stay ? pick(stay.name) : booking.stayId}
                     </strong>
                   </div>
                 </div>
 
                 {booking.assignedDriver ? (
-                  <div className="rounded-xl bg-[#FAF8F4] border border-[#E8E2D6] px-3.5 py-2.5 text-xs">
+                  <div className="rounded-lg bg-[#F7F5F0] px-3.5 py-2.5 text-xs text-zinc-800">
                     <strong>{booking.assignedDriver.name}</strong> ·{' '}
                     {booking.assignedDriver.vehicleReg} ·{' '}
                     {booking.assignedDriver.phone}
                   </div>
                 ) : null}
 
-                <div className="pt-3 border-t border-[#E8E2D6] flex items-center justify-between">
-                  <span className="text-sm font-bold text-[#0A3D39] tabular-nums">
+                <div className="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                  <span className="text-sm font-bold text-zinc-900 tabular-nums">
                     {formatINR(booking.pricing.totalCost)}{' '}
-                    <span className="text-xs font-normal text-[#6B7875]">
+                    <span className="text-xs font-normal text-zinc-500">
                       ({formatINR(booking.pricing.perPersonCost)}/pax)
                     </span>
                   </span>
@@ -224,7 +223,7 @@ export function TripsClient() {
                     <button
                       type="button"
                       onClick={() => handleCancel(booking)}
-                      className="text-xs font-semibold text-rose-700 hover:underline"
+                      className="text-xs font-medium text-rose-700 hover:underline"
                     >
                       {t('cancelTrip')}
                     </button>

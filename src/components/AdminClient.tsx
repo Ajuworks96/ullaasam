@@ -128,41 +128,48 @@ export function AdminClient() {
 
   return (
     <SiteShell>
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-        <h1 className="text-2xl font-bold tracking-tight text-[#161E1D]">
-          {t('adminTitle')}
-        </h1>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+        <div className="border-b border-zinc-200 pb-4">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900">
+            {t('adminTitle')}
+          </h1>
+          <p className="text-xs sm:text-sm text-zinc-500 mt-1">
+            {locale === 'ml'
+              ? 'ഡിസ്പാച്ച്, വാഹനങ്ങൾ, താമസം & ഭക്ഷണം എന്നിവ നിയന്ത്രിക്കുക'
+              : 'Manage Kerala pickup dispatches, fleet rates, stays, and attractions.'}
+          </p>
+        </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="rounded-2xl bg-white border border-[#E8E2D6] p-4">
-            <span className="text-xs text-[#6B7875] block">
+          <div className="rounded-xl bg-[#F7F5F0] p-4">
+            <span className="text-xs text-zinc-500 block">
               {locale === 'ml' ? 'ബുക്കിംഗുകൾ' : 'Bookings'}
             </span>
             <strong className="text-2xl font-bold tabular-nums">
               {stats.totalBookings}
             </strong>
           </div>
-          <div className="rounded-2xl bg-white border border-[#E8E2D6] p-4">
-            <span className="text-xs text-[#6B7875] block">
+          <div className="rounded-xl bg-[#F7F5F0] p-4">
+            <span className="text-xs text-zinc-500 block">
               {locale === 'ml' ? 'ഡ്രൈവർ അസൈൻ' : 'Need Dispatch'}
             </span>
-            <strong className="text-2xl font-bold text-[#C28E3A] tabular-nums">
+            <strong className="text-2xl font-bold text-amber-700 tabular-nums">
               {stats.needDispatch}
             </strong>
           </div>
-          <div className="rounded-2xl bg-white border border-[#E8E2D6] p-4">
-            <span className="text-xs text-[#6B7875] block">
+          <div className="rounded-xl bg-[#F7F5F0] p-4">
+            <span className="text-xs text-zinc-500 block">
               {locale === 'ml' ? 'അതിഥികൾ' : 'Travelers'}
             </span>
             <strong className="text-2xl font-bold tabular-nums">
               {stats.travelers}
             </strong>
           </div>
-          <div className="rounded-2xl bg-white border border-[#E8E2D6] p-4">
-            <span className="text-xs text-[#6B7875] block">
+          <div className="rounded-xl bg-[#F7F5F0] p-4">
+            <span className="text-xs text-zinc-500 block">
               {locale === 'ml' ? 'വരുമാനം' : 'Revenue'}
             </span>
-            <strong className="text-2xl font-bold text-[#0A3D39] tabular-nums">
+            <strong className="text-2xl font-bold text-[#113932] tabular-nums">
               {formatINR(stats.revenue)}
             </strong>
           </div>
@@ -181,10 +188,10 @@ export function AdminClient() {
               key={k}
               type="button"
               onClick={() => setTab(k)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition ${
+              className={`px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap border transition ${
                 tab === k
-                  ? 'bg-[#0A3D39] text-white border-[#0A3D39]'
-                  : 'bg-white text-[#6B7875] border-[#E8E2D6]'
+                  ? 'bg-zinc-900 text-white border-zinc-900'
+                  : 'bg-white text-zinc-600 border-zinc-200'
               }`}
             >
               {lbl}
@@ -193,7 +200,7 @@ export function AdminClient() {
         </div>
 
         {tab === 'bookings' && (
-          <div className="space-y-3">
+          <div className="divide-y divide-zinc-200 border border-zinc-200 rounded-2xl overflow-hidden bg-white">
             {bookings.map((booking) => {
               const draft = driverDrafts[booking.id] || {
                 name: booking.assignedDriver?.name || '',
@@ -201,20 +208,17 @@ export function AdminClient() {
                 vehicleReg: booking.assignedDriver?.vehicleReg || '',
               };
               return (
-                <div
-                  key={booking.id}
-                  className="rounded-2xl bg-white border border-[#E8E2D6] p-4 sm:p-5 space-y-3"
-                >
+                <div key={booking.id} className="p-5 space-y-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <span className="text-xs font-bold text-[#C28E3A]">
+                      <span className="text-xs font-semibold text-amber-800">
                         {booking.id} · OTP {booking.pickupOtp}
                       </span>
-                      <p className="text-sm font-bold text-[#161E1D]">
+                      <p className="text-sm font-bold text-zinc-900">
                         {booking.contactName} · {booking.travelersCount} pax ·{' '}
                         {formatINR(booking.pricing.totalCost)}
                       </p>
-                      <p className="text-xs text-[#6B7875]">
+                      <p className="text-xs text-zinc-500">
                         {booking.pickupPoint} · {booking.startDate}
                       </p>
                     </div>
@@ -232,7 +236,7 @@ export function AdminClient() {
                           [booking.id]: { ...draft, name: e.target.value },
                         }))
                       }
-                      className="rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3 py-2 text-xs"
+                      className="rounded-lg border border-zinc-200 px-3 py-2 text-xs"
                     />
                     <input
                       type="text"
@@ -244,7 +248,7 @@ export function AdminClient() {
                           [booking.id]: { ...draft, phone: e.target.value },
                         }))
                       }
-                      className="rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3 py-2 text-xs"
+                      className="rounded-lg border border-zinc-200 px-3 py-2 text-xs"
                     />
                     <input
                       type="text"
@@ -256,14 +260,14 @@ export function AdminClient() {
                           [booking.id]: { ...draft, vehicleReg: e.target.value },
                         }))
                       }
-                      className="rounded-xl border border-[#E8E2D6] bg-[#FAF8F4] px-3 py-2 text-xs"
+                      className="rounded-lg border border-zinc-200 px-3 py-2 text-xs"
                     />
                     <button
                       type="button"
                       onClick={() =>
                         handleUpdateBooking(booking, { assignedDriver: draft })
                       }
-                      className="rounded-xl bg-[#0A3D39] text-white px-3 py-2 text-xs font-semibold"
+                      className="rounded-lg bg-[#113932] text-white px-3 py-2 text-xs font-semibold"
                     >
                       Assign Driver
                     </button>
@@ -274,7 +278,7 @@ export function AdminClient() {
                       [
                         ['confirmed', 'Confirmed'],
                         ['picked_up', 'Picked Up'],
-                        ['exploring', 'Exploring'],
+                        ['exploring', 'In Kozhikode'],
                         ['completed', 'Completed'],
                       ] as const
                     ).map(([st, lbl]) => (
@@ -282,10 +286,10 @@ export function AdminClient() {
                         key={st}
                         type="button"
                         onClick={() => handleUpdateBooking(booking, { status: st })}
-                        className={`px-3 py-1 rounded-full text-xs font-medium border ${
+                        className={`px-3 py-1 rounded-lg text-xs font-medium border ${
                           booking.status === st
-                            ? 'bg-[#0A3D39] text-white border-[#0A3D39]'
-                            : 'bg-[#FAF8F4] text-[#6B7875] border-[#E8E2D6]'
+                            ? 'bg-zinc-900 text-white border-zinc-900'
+                            : 'bg-zinc-50 text-zinc-600 border-zinc-200'
                         }`}
                       >
                         {lbl}
@@ -300,17 +304,17 @@ export function AdminClient() {
 
         {tab === 'fleet' && (
           <div className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="divide-y divide-zinc-200 border border-zinc-200 rounded-2xl overflow-hidden bg-white">
               {catalog.vehicles.map((v) => (
                 <div
                   key={v.id}
-                  className="rounded-2xl bg-white border border-[#E8E2D6] p-4 flex items-center justify-between gap-3"
+                  className="p-4 flex items-center justify-between gap-3"
                 >
                   <div>
-                    <p className="text-sm font-bold text-[#161E1D]">
+                    <p className="text-sm font-semibold text-zinc-900">
                       {pick(v.name)}
                     </p>
-                    <p className="text-xs text-[#6B7875]">
+                    <p className="text-xs text-zinc-500">
                       {formatINR(v.basePerDay)}/day · {formatINR(v.ratePerKm)}/km
                     </p>
                   </div>
@@ -324,7 +328,7 @@ export function AdminClient() {
                           patch: { basePerDay: v.basePerDay + 100 },
                         })
                       }
-                      className="rounded-lg border border-[#E8E2D6] px-2.5 py-1 text-xs font-semibold"
+                      className="rounded-lg border border-zinc-200 px-2.5 py-1 text-xs font-medium"
                     >
                       +₹100
                     </button>
@@ -337,9 +341,9 @@ export function AdminClient() {
                           patch: { available: !v.available },
                         })
                       }
-                      className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold ${
                         v.available
-                          ? 'bg-[#F0F5F4] text-[#0A3D39]'
+                          ? 'bg-emerald-50 text-emerald-800'
                           : 'bg-rose-50 text-rose-700'
                       }`}
                     >
@@ -350,10 +354,8 @@ export function AdminClient() {
               ))}
             </div>
 
-            <div className="rounded-2xl bg-white border border-[#E8E2D6] p-4 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#6B7875]">
-                Add Vehicle
-              </p>
+            <div className="rounded-2xl bg-[#F7F5F0] p-4 space-y-3">
+              <p className="text-xs font-semibold text-zinc-700">Add Vehicle</p>
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
                 <select
                   value={newVehicle.category}
@@ -363,7 +365,7 @@ export function AdminClient() {
                       category: e.target.value as VehicleCategory,
                     }))
                   }
-                  className="rounded-xl border border-[#E8E2D6] px-3 py-2"
+                  className="rounded-lg border border-zinc-200 bg-white px-3 py-2"
                 >
                   <option value="bike">Bike</option>
                   <option value="car">Car</option>
@@ -379,7 +381,7 @@ export function AdminClient() {
                   onChange={(e) =>
                     setNewVehicle((p) => ({ ...p, nameEn: e.target.value }))
                   }
-                  className="rounded-xl border border-[#E8E2D6] px-3 py-2"
+                  className="rounded-lg border border-zinc-200 bg-white px-3 py-2"
                 />
                 <input
                   type="text"
@@ -388,7 +390,7 @@ export function AdminClient() {
                   onChange={(e) =>
                     setNewVehicle((p) => ({ ...p, modelExample: e.target.value }))
                   }
-                  className="rounded-xl border border-[#E8E2D6] px-3 py-2"
+                  className="rounded-lg border border-zinc-200 bg-white px-3 py-2"
                 />
                 <button
                   type="button"
@@ -405,7 +407,7 @@ export function AdminClient() {
                     });
                     setNewVehicle((p) => ({ ...p, nameEn: '', modelExample: '' }));
                   }}
-                  className="rounded-xl bg-[#0A3D39] text-white px-4 py-2 font-semibold"
+                  className="rounded-lg bg-[#113932] text-white px-4 py-2 font-semibold"
                 >
                   Add to Fleet
                 </button>
@@ -415,15 +417,17 @@ export function AdminClient() {
         )}
 
         {tab === 'stays' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="divide-y divide-zinc-200 border border-zinc-200 rounded-2xl overflow-hidden bg-white">
             {catalog.stays.map((s) => (
               <div
                 key={s.id}
-                className="rounded-2xl bg-white border border-[#E8E2D6] p-4 flex items-center justify-between gap-2"
+                className="p-4 flex items-center justify-between gap-2"
               >
                 <div>
-                  <p className="text-sm font-bold">{pick(s.name)}</p>
-                  <p className="text-xs text-[#6B7875]">
+                  <p className="text-sm font-semibold text-zinc-900">
+                    {pick(s.name)}
+                  </p>
+                  <p className="text-xs text-zinc-500">
                     {formatINR(s.pricePerRoomPerNight)}/night · {s.roomsAvailable} rooms
                   </p>
                 </div>
@@ -436,9 +440,9 @@ export function AdminClient() {
                       patch: { available: !s.available },
                     })
                   }
-                  className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold ${
                     s.available
-                      ? 'bg-[#F0F5F4] text-[#0A3D39]'
+                      ? 'bg-emerald-50 text-emerald-800'
                       : 'bg-rose-50 text-rose-700'
                   }`}
                 >
@@ -450,15 +454,17 @@ export function AdminClient() {
         )}
 
         {tab === 'spots' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="divide-y divide-zinc-200 border border-zinc-200 rounded-2xl overflow-hidden bg-white">
             {catalog.spots.map((sp) => (
               <div
                 key={sp.id}
-                className="rounded-2xl bg-white border border-[#E8E2D6] p-4 flex items-center justify-between gap-2"
+                className="p-4 flex items-center justify-between gap-2"
               >
                 <div>
-                  <p className="text-sm font-bold">{pick(sp.name)}</p>
-                  <p className="text-xs text-[#6B7875]">
+                  <p className="text-sm font-semibold text-zinc-900">
+                    {pick(sp.name)}
+                  </p>
+                  <p className="text-xs text-zinc-500">
                     {pick(sp.area)} ·{' '}
                     {sp.entryFeePerPerson === 0
                       ? 'Free'
@@ -474,9 +480,9 @@ export function AdminClient() {
                       patch: { active: !sp.active },
                     })
                   }
-                  className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold ${
                     sp.active
-                      ? 'bg-[#F0F5F4] text-[#0A3D39]'
+                      ? 'bg-emerald-50 text-emerald-800'
                       : 'bg-rose-50 text-rose-700'
                   }`}
                 >
